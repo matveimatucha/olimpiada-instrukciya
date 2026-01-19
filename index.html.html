@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкция для волонтёров РЭ ВсОШ по химии</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C5282;
+            --primary-dark: #1A365D;
+            --primary-light: #4A7BA7;
+            --accent: #3182CE;
+            --success: #38A169;
+            --warning: #D69E2E;
+            --danger: #E53E3E;
+            --bg: #F7FAFC;
+            --card-bg: #FFFFFF;
+            --text: #2D3748;
+            --text-light: #4A5568;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            padding: 0;
+            margin: 0;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-content * {
+            color: white !important;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .contacts {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .contacts h3 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: white;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .phone-link {
+            color: white !important;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .phone-link:hover {
+            border-bottom-color: white;
+            opacity: 0.8;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .alert {
+            background: #FFF9F0;
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .alert-icon {
+            display: inline-block;
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .alert-text {
+            display: inline;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .toc {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .toc h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .toc-list {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc-list li {
+            counter-increment: toc-counter;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .toc-list li::before {
+            content: counter(toc-counter) ".";
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .toc-list a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .toc-list a:hover {
+            color: var(--primary);
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .section-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .subsection-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 2rem 0 1.25rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .info-card-header {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .info-card-content {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: #F0F7FF;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: var(--primary-dark);
+        }
+
+        .warning-box {
+            background: #FFF5F5;
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box strong {
+            color: var(--danger);
+        }
+
+        .success-box {
+            background: #F0FFF4;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .success-box strong {
+            color: var(--success);
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            position: relative;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tr:hover {
+            background: var(--bg);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.4rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border: 3px solid var(--card-bg);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--bg);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+
+        .footer {
+            background: var(--text);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .section {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+            .header {
+                background: var(--primary);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 2rem 1rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>Инструкция для волонтёров</h1>
+            <div class="subtitle">Региональный этап Всероссийской олимпиады школьников по химии</div>
+            <div class="subtitle">Химический факультет МГУ имени М.В. Ломоносова</div>
+            <div class="subtitle">22–23 января 2026 года • 9 класс • ~220 участников</div>
+            
+            <div class="contacts">
+                <h3>Контактная информация организаторов</h3>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="white" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    Шокова Мария: <a href="tel:+79803874240" class="phone-link">+7 980 387-42-40</a>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="white" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    Сукманов Матвей: <a href="tel:+79672820859" class="phone-link">+7 967 282-08-59</a>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" fill="white" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                    </svg>
+                    Еремин Вадим Владимирович: <a href="tel:+79166118890" class="phone-link">+7 916 611-88-90</a>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: white;">По важным вопросам рекомендуется звонить — это быстрее!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert">
+            <span class="alert-icon">📋</span>
+            <span class="alert-text">Внимательно ознакомьтесь со всей инструкцией. Данный документ содержит всю необходимую информацию о проведении регионального этапа.</span>
+        </div>
+
+        <div class="toc">
+            <h2>Содержание</h2>
+            <ul class="toc-list">
+                <li><a href="#section-1">Общие положения</a></li>
+                <li><a href="#section-2">Первый день — теоретический тур (22 января)</a></li>
+                <li><a href="#section-3">Второй день — практический тур (23 января)</a></li>
+            </ul>
+        </div>
+
+        <!-- Раздел 1: Общие положения -->
+        <div class="section" id="section-1">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <div class="section-title">Общие положения</div>
+            </div>
+
+            <div class="success-box">
+                <strong>Основная задача волонтёров:</strong> Продемонстрировать химический факультет с наилучшей стороны и обеспечить комфортные условия для всех участников олимпиады.
+            </div>
+
+            <h3>Организационные моменты</h3>
+            <ul class="checklist">
+                <li>В случае опоздания, отсутствия или необходимости досрочного завершения работы, необходимо уведомить Шокову Марию или Сукманова Матвея</li>
+                <li>Все документы и ведомости по завершении тура передаются Шоковой Марии или Сукманову Матвею</li>
+                <li>При возникновении любых вопросов и спорных ситуаций обращаться к Шоковой Марии, Сукманову Матвею или Еремину Вадиму Владимировичу</li>
+                <li>На протяжении всей олимпиады дежурит медицинский работник, кабинет будет определён утром в четверг</li>
+            </ul>
+
+            <h3>Структура проведения олимпиады</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">День 1: Теоретический тур</div>
+                    <div class="info-card-content">
+                        <strong>Дата:</strong> 22 января 2026 года<br>
+                        <strong>Время начала:</strong> 9:00<br>
+                        <strong>Продолжительность:</strong> 3 часа 55 минут<br>
+                        <strong>Аудитории:</strong> ЮХА, БХА
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">День 2: Практический тур</div>
+                    <div class="info-card-content">
+                        <strong>Дата:</strong> 23 января 2026 года<br>
+                        <strong>Время начала:</strong> 9:00<br>
+                        <strong>Продолжительность:</strong> 3 часа 55 минут<br>
+                        <strong>Лаборатории:</strong> 278-279, 219-220, 382, 482
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Раздел 2: Теоретический тур -->
+        <div class="section" id="section-2">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <div class="section-title">Первый день — теоретический тур (22 января)</div>
+            </div>
+
+            <div class="subsection-title">2.1. Распределение участников по аудиториям</div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Аудитория</th>
+                        <th>Диапазон фамилий</th>
+                        <th>Количество участников</th>
+                        <th>Ответственный преподаватель</th>
+                        <th>Ответственный за волонтёров</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ЮХА</strong></td>
+                        <td>А–К</td>
+                        <td>~110 человек</td>
+                        <td>Гришин Дмитрий Алексеевич</td>
+                        <td>Сергеева Полина</td>
+                    </tr>
+                    <tr>
+                        <td><strong>БХА</strong></td>
+                        <td>Л–Я</td>
+                        <td>~110 человек</td>
+                        <td>Лиханов Максим Сергеевич</td>
+                        <td>Осинцев Тимофей</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <strong>Важно:</strong> Вход в большие аудитории (ЮХА и БХА) осуществляется исключительно через минус первый этаж справа от входа.
+            </div>
+
+            <div class="subsection-title">2.2. График работы волонтёров</div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">7:30</div>
+                    <div class="timeline-content">
+                        <strong>Общий сбор волонтёров в аудитории 168А</strong> (штаб организаторов). Верхнюю одежду необходимо оставить в гардеробе, личные вещи можно оставить в аудитории 168А. Получение бейджей и ознакомление с распределением обязанностей.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">До 7:45</div>
+                    <div class="timeline-content">
+                        <strong>Завершение подготовительных мероприятий</strong> согласно чек-листу (см. раздел 2.3).
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">7:45–9:00</div>
+                    <div class="timeline-content">
+                        <strong>Встреча и регистрация участников.</strong> Оказание помощи в навигации по факультету, сопровождение участников в соответствующие аудитории.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">9:00</div>
+                    <div class="timeline-content">
+                        <strong>Начало теоретического тура.</strong> Задания печатаются к этому времени на химическом факультете. Раздача экзаменационных материалов и фиксация времени начала выполнения работы.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:55</div>
+                    <div class="timeline-content">
+                        <strong>Завершение теоретического тура.</strong> Сбор выполненных работ и подготовка к их передаче на проверку.
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection-title">2.3. Подготовительные мероприятия (чек-лист)</div>
+            <p>Следующие задачи необходимо выполнить до начала прибытия участников (до 7:45):</p>
+
+            <ul class="checklist">
+                <li>Распечатать все дополнительные листы для выполнения работ и справочные таблицы</li>
+                <li>Пронумеровать посадочные места в аудиториях согласно плану рассадки</li>
+                <li>Получить в аудитории 168А навигационные указатели и малярный скотч для размещения по территории факультета</li>
+                <li>Установить по 2 стола для первичной регистрации участников перед аудиториями БХА и ЮХА (минус первый этаж, справа)</li>
+                <li>Разместить в аудиториях: питьевую воду в бутылях с помпой, шариковые ручки, запасные калькуляторы, необходимые листы и канцелярские принадлежности из аудитории 168А</li>
+                <li>Настроить систему видеозаписи в экзаменационных аудиториях (ответственный — Кузнецов Александр)</li>
+            </ul>
+
+            <div class="subsection-title">2.4. Приём участников олимпиады (7:45–9:00)</div>
+
+            <h3>Встреча и навигация</h3>
+            <p>Участники начнут прибывать на химический факультет приблизительно с 7:45. Волонтёры должны быть готовы оказать следующую помощь:</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">Информирование участников</div>
+                    <div class="info-card-content">
+                        • Расположение санитарно-гигиенических помещений<br>
+                        • Местонахождение гардероба (сдача верхней одежды обязательна)<br>
+                        • Места питания: кафе «Алхимик», «Кофепорт», столовые на 2 этаже<br>
+                        • Определение аудитории для прохождения тура на основании фамилии участника
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Организация сопровождения</div>
+                    <div class="info-card-content">
+                        Рекомендуется формировать группы участников (5–10 человек) и осуществлять групповое сопровождение до соответствующей аудитории. Важно не оставлять участников без сопровождения во избежание дезориентации в здании факультета.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Сопровождающие лица</div>
+                    <div class="info-card-content">
+                        Родители и законные представители допускаются на территорию факультета. Они могут ожидать участников в холлах первого, второго и минус первого этажей. Рекомендуется предложить им покинуть территорию факультета.
+                    </div>
+                </div>
+            </div>
+
+            <h3>Первичная регистрация перед аудиторией</h3>
+            <p>Перед входом в каждую аудиторию (БХА, ЮХА) организована первичная регистрация участников.</p>
+
+            <div class="highlight-box">
+                <strong>Процедура регистрации:</strong><br>
+                1. Участник предъявляет документ, удостоверяющий личность (паспорт или иной документ с фотографией)<br>
+                2. Участник проставляет подпись в регистрационной ведомости<br>
+                3. Только после завершения регистрации участник допускается в аудиторию
+            </div>
+
+            <div class="warning-box">
+                <strong>Важно:</strong> Без предъявления документа, удостоверяющего личность с фотографией, участник не может быть допущен к олимпиаде. Исключение составляют случаи наличия фотографии или скан-копии документа при возможности достоверной идентификации личности. Все спорные ситуации решаются с привлечением Шоковой Марии, Сукманова Матвея или Еремина Вадима Владимировича.
+            </div>
+
+            <p><strong>Участники, прибывшие на неверную площадку:</strong> Необходимо незамедлительно сообщить об этом Шоковой Марии или Сукманову Матвею.</p>
+
+            <h3>Опоздавшие участники</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">Опоздание менее 30 минут</div>
+                    <div class="info-card-content">
+                        Участник допускается к написанию олимпиады. Время выполнения работы не продлевается.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Опоздание более 30 минут</div>
+                    <div class="info-card-content">
+                        Решение о допуске принимается Шоковой Марией или Сукмановым Матвеем.
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection-title">2.5. Организация работы в аудитории</div>
+
+            <h3>Размещение личных вещей и разрешённые материалы</h3>
+            <p>При входе в аудиторию участники должны быть проинформированы о следующих правилах:</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">Разрешено на рабочем месте</div>
+                    <div class="info-card-content">
+                        • Питьевая вода<br>
+                        • Продукты питания (шоколад и т.п.)<br>
+                        • Шариковые ручки (синего или чёрного цвета)<br>
+                        • Непрограммируемый калькулятор<br>
+                        • Документ, удостоверяющий личность
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Запрещено</div>
+                    <div class="info-card-content">
+                        • Мобильные телефоны и иные средства связи (должны быть выключены и оставлены в личных вещах)<br>
+                        • Сумки и рюкзаки (размещаются на первом ряду без парт)<br>
+                        • Справочные материалы и любые вспомогательные материалы
+                    </div>
+                </div>
+            </div>
+
+            <p><strong>Участники, не имеющие калькулятора:</strong> В случае отсутствия у участника калькулятора может быть предоставлен запасной. При этом необходимо зафиксировать в специальной ведомости фамилию, имя и контактный телефон участника. При использовании личного калькулятора волонтёра следует сделать соответствующую пометку в ведомости.</p>
+
+            <h3>Рассадка участников</h3>
+            <p>Участники размещаются в аудитории следующим образом:</p>
+            <ul class="checklist">
+                <li>Между участниками оставляется одно свободное место</li>
+                <li>Каждый третий ряд остаётся свободным для обеспечения доступа членов оргкомитета</li>
+                <li>На свободных рядах размещаются таблички «Ряд для оргкомитета»</li>
+            </ul>
+
+            <h3>Начало теоретического тура</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">Этап 1</div>
+                    <div class="timeline-content">
+                        Ответственный преподаватель произносит вступительное слово и озвучивает основные правила проведения тура
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Этап 2</div>
+                    <div class="timeline-content">
+                        Волонтёры раздают экзаменационные материалы текстом вниз (лицевой стороной к столу)
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Этап 3</div>
+                    <div class="timeline-content">
+                        На доске фиксируется точное время начала и окончания тура. Информация обновляется каждые 30 минут
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Этап 4</div>
+                    <div class="timeline-content">
+                        Производится подсчёт присутствующих участников. Точное количество сообщается ответственному преподавателю и Шоковой Марии
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection-title">2.6. Контроль за ходом проведения тура</div>
+
+            <h3>Прокторинг</h3>
+            <p>В обязанности волонтёров входит постоянное наблюдение за участниками с целью выявления:</p>
+            <ul class="checklist">
+                <li>Использования запрещённых вспомогательных материалов</li>
+                <li>Использования электронных устройств и средств связи</li>
+                <li>Коммуникации между участниками</li>
+                <li>Иных нарушений процедуры проведения олимпиады</li>
+            </ul>
+            <p>При выявлении нарушений следует незамедлительно проинформировать ответственного преподавателя.</p>
+
+            <h3>Временное покидание аудитории участниками</h3>
+            <div class="warning-box">
+                <strong>Строгие ограничения:</strong><br>
+                • Покидание аудитории для посещения санитарно-гигиенических помещений разрешается ТОЛЬКО во второй и третий часы проведения тура<br>
+                • В течение первого и последнего часа покидание аудитории ЗАПРЕЩЕНО<br>
+                • Каждый участник может покинуть аудиторию только ОДИН РАЗ за всё время тура<br>
+                • Одновременно из аудитории может выйти не более одного юноши и одной девушки
+            </div>
+
+            <p><strong>Процедура выхода:</strong></p>
+            <div class="highlight-box">
+                1. Участник сдаёт все экзаменационные материалы (включая черновики) на кафедру<br>
+                2. Волонтёр фиксирует время выхода на титульном листе работы<br>
+                3. Участник сопровождается волонтёром до санитарно-гигиенического помещения и обратно<br>
+                4. По возвращении фиксируется время возвращения на титульном листе работы
+            </div>
+
+            <h3>Вопросы участников по содержанию заданий</h3>
+            <p>В случае обнаружения участником возможной опечатки или необходимости уточнения формулировки задания:</p>
+            
+            <div class="highlight-box">
+                <strong>Процедура:</strong><br>
+                1. Участник формулирует вопрос в письменной форме на специальном бланке<br>
+                2. Волонтёр передаёт бланк ответственному преподавателю<br>
+                3. Преподаватель формулирует ответ в письменной форме на том же бланке<br>
+                4. Волонтёр возвращает бланк с ответом участнику<br>
+                <br>
+                <strong>Важно:</strong> Устная коммуникация между участниками и преподавателями ЗАПРЕЩЕНА
+            </div>
+
+            <div class="subsection-title">2.7. Завершение теоретического тура и сбор работ</div>
+
+            <div class="warning-box">
+                <strong>Важно:</strong> Сдача работ в течение первых двух часов проведения тура ЗАПРЕЩЕНА.
+            </div>
+
+            <h3>Процедура приёма экзаменационных работ</h3>
+            <ul class="checklist">
+                <li>Проверить соответствие количества сданных листов количеству, указанному участником в поле «Сдал листов _/_». Например, при двух заполненных листах должно быть указано 1/2 на первом листе и 2/2 на втором</li>
+                <li>Чистые листы без каких-либо записей складываются в отдельную стопку</li>
+                <li>Справочные таблицы складываются в отдельную стопку</li>
+                <li>В ведомость сдачи работ записывается количество сданных листов и точное время сдачи</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>После завершения сбора всех работ:</strong><br>
+                • Произвести подсчёт всех собранных работ<br>
+                • Сообщить точное количество работ ответственному преподавателю и Шоковой Марии<br>
+                • Упаковать работы в коробки и опечатать их для передачи на проверку
+            </div>
+
+            <h3>Видеофиксация</h3>
+            <p>В аудиториях ЮХА и БХА ведётся непрерывная видеозапись с двух камер. Данная мера необходима для возможности разрешения потенциальных спорных ситуаций. Волонтёры могут быть привлечены к технической помощи в установке оборудования для видеозаписи и последующей передаче видеоматериалов организаторам.</p>
+        </div>
+
+        <!-- Раздел 3: Практический тур -->
+        <div class="section" id="section-3">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <div class="section-title">Второй день — практический тур (23 января)</div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Общая информация:</strong> К выполнению практического тура допускаются все участники независимо от результатов теоретического тура. Следует учитывать, что часть участников может не явиться на второй день.<br><br>
+                <strong>Время проведения:</strong> Начало в 9:00, продолжительность — 3 часа 55 минут
+            </div>
+
+            <div class="subsection-title">3.1. График работы волонтёров</div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">7:30</div>
+                    <div class="timeline-content">
+                        <strong>Общий сбор волонтёров в аудитории 168А.</strong> Верхнюю одежду необходимо оставить в гардеробе. Личные вещи можно оставить в аудитории 168А.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">7:45–9:00</div>
+                    <div class="timeline-content">
+                        <strong>Встреча участников и формирование групп.</strong> Необходимо направить участников в помещение САЧОК, где формируются группы для каждого практикума. Осуществляется сопровождение в соответствующие лаборатории.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">9:00–12:55</div>
+                    <div class="timeline-content">
+                        <strong>Период проведения практического тура.</strong> Основная задача волонтёров — сопровождение участников до санитарно-гигиенических помещений при необходимости.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">12:55</div>
+                    <div class="timeline-content">
+                        <strong>Завершение практического тура.</strong> Сбор выполненных работ и подготовка к их упаковке для передачи на проверку.
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection-title">3.2. Распределение по лабораториям практикума</div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Этаж</th>
+                        <th>Тип практикума</th>
+                        <th>Номера аудиторий</th>
+                        <th>Количество участников</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2 этаж</td>
+                        <td>Неорганическая химия</td>
+                        <td>278–279</td>
+                        <td>45 человек (3 группы по 15)</td>
+                    </tr>
+                    <tr>
+                        <td>2 этаж</td>
+                        <td>Общая химия</td>
+                        <td>219–220</td>
+                        <td>40 человек (15+15+10)</td>
+                    </tr>
+                    <tr>
+                        <td>3 этаж</td>
+                        <td>Неорганическая химия</td>
+                        <td>382</td>
+                        <td>45 человек (3 группы по 15)</td>
+                    </tr>
+                    <tr>
+                        <td>4 этаж</td>
+                        <td>Неорганическая химия</td>
+                        <td>482</td>
+                        <td>30 человек (2 группы по 15)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="success-box">
+                <strong>Итого:</strong> Максимальная вместимость составляет 160 участников. В каждой лаборатории присутствует лаборант, ответственный преподаватель и ответственный за работу волонтёров.
+            </div>
+
+            <div class="subsection-title">3.3. Требования к участникам и разрешённые материалы</div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">Обязательные требования</div>
+                    <div class="info-card-content">
+                        • Лабораторный халат (имеются запасные)<br>
+                        • Шариковые ручки (синего или чёрного цвета)<br>
+                        • Непрограммируемый калькулятор (имеются запасные)<br>
+                        • Документ, удостоверяющий личность
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Запреты</div>
+                    <div class="info-card-content">
+                        • Приём пищи и напитков в лаборатории (необходимо выходить)<br>
+                        • Использование мобильных телефонов (должны быть выключены и находиться в личных вещах)<br>
+                        • Личные вещи размещаются в специально отведённом месте в лаборатории
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Инфраструктура:</strong> Перед каждой лабораторией размещаются питьевая вода и одноразовые стаканы для участников.
+            </div>
+
+            <div class="subsection-title">3.4. Организация работы в лаборатории</div>
+
+            <h3>Регистрация в практикуме</h3>
+            <p>При входе в лабораторию участники проходят следующую процедуру:</p>
+            <ul class="checklist">
+                <li>Предъявление документа, удостоверяющего личность</li>
+                <li>Получение индивидуального пакета участника с экзаменационными материалами</li>
+                <li>Прослушивание инструктажа по технике безопасности, проводимого лаборантом</li>
+            </ul>
+
+            <h3>Временное покидание лаборатории</h3>
+            <div class="warning-box">
+                <strong>Правила аналогичны теоретическому туру:</strong><br>
+                • Покидание лаборатории разрешается только во второй и третий часы проведения тура<br>
+                • Одновременно из лаборатории может выйти не более одного юноши и одной девушки<br>
+                • Данное ограничение введено для предотвращения возможности обсуждения заданий вне лаборатории
+            </div>
+
+            <div class="subsection-title">3.5. Завершение практического тура</div>
+
+            <div class="success-box">
+                <strong>Процедура завершения:</strong><br>
+                • Оказание помощи лаборантам и преподавателям в сборе выполненных работ<br>
+                • Упаковка работ в специальные коробки<br>
+                • Опечатывание коробок для передачи на проверку
+            </div>
+
+            <h3>Видеофиксация в практикумах</h3>
+            <p>В каждой лаборатории ведётся видеозапись с одной камеры. Организация видеонаблюдения в практикумах представляет техническую сложность. Волонтёры могут быть привлечены к установке камеры (например, встроенной камеры ноутбука) и последующей передаче видеозаписи организаторам.</p>
+        </div>
+
+        <!-- Важные напоминания -->
+        <div class="section" style="border: 2px solid var(--primary);">
+            <div class="section-header">
+                <div class="section-number" style="background: var(--accent);">!</div>
+                <div class="section-title">Важные напоминания</div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">Коммуникация</div>
+                    <div class="info-card-content">
+                        В случае опоздания, необходимости временного отсутствия или досрочного завершения работы обязательно уведомите Шокову Марию или Сукманова Матвея.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Представление факультета</div>
+                    <div class="info-card-content">
+                        Помните о важности создания благоприятного впечатления о химическом факультете МГУ. Проявляйте дружелюбие и готовность помочь каждому участнику.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">Решение вопросов</div>
+                    <div class="info-card-content">
+                        При возникновении любых нестандартных ситуаций или вопросов обращайтесь к ответственному преподавателю в аудитории, Шоковой Марии, Сукманову Матвею или Еремину Вадиму Владимировичу.
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box" style="margin-top: 2rem; text-align: center; font-size: 1.15rem;">
+                <strong>Благодарим вас за участие в организации олимпиады!</strong><br>
+                Желаем успешного проведения мероприятия и плодотворной работы.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Региональный этап Всероссийской олимпиады школьников по химии</p>
+        <p>Химический факультет МГУ имени М.В. Ломоносова • 22–23 января 2026 года</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Инструкция для волонтёров</p>
+    </div>
+</body>
+</html>
